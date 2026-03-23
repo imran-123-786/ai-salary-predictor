@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+</head>
+<body>
+    <div class="hamburger-menu">
+        <button class="hamburger-btn" id="hamburger-btn" type="button">☰</button>
+        <div class="hamburger-dropdown" id="hamburger-dropdown" style="display:none;">
+            <div class="hamburger-header"><span>Menu</span><button class="menu-close" id="menu-close" type="button">✕</button></div>
+            <a href="/">Home</a>
+      <a href="/signin">Sign In</a>
+      <a href="/signup">Sign Up</a>
+      <a href="/forgot-password">Forgot Password</a>
+            <a href="/about">About Us</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+            <a href="/faq">FAQ</a>
+            <a href="/wealth">Net Wealth</a>
+      <a href="/admin/users">Admin Users</a>
+      <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="wrapper">
+
+        <div class="header"><h1>Your <span>Salary</span> Estimate</h1>
+            <p>Based on real 2026 market data — AmbitionBox, Glassdoor, Naukri & Levels.fyi</p>
+        </div>
+
+        <div class="nav-tabs">
+            <a href="/" class="tab active">⚡ Predict</a>
+            <a href="/compare" class="tab">⚖️ Compare</a>
+            <a href="/negotiate" class="tab">🎯 Negotiate</a>
+            <a href="/wealth" class="tab">💸 Net Wealth</a>
+        </div>
+
+        <div class="card">
+
+            <!-- Currency Toggle -->
+            <div class="currency-toggle">
+                <button class="curr-btn active" id="btn-inr" onclick="showINR()">🇮🇳 INR</button>
+                <button class="curr-btn" id="btn-usd" onclick="showUSD()">🇺🇸 USD</button>
+            </div>
+
+            <!-- INR View -->
+            <div id="inr-view">
+                <div class="result-hero">
+                    <div class="label">Estimated Annual Salary</div>
+                    <div class="salary-amount">₹{{ "{:,.0f}".format(result.salary_inr) }}</div>
+                    <div class="salary-lakh">{{ result.salary_inr_lakh }} LPA</div>
+                    <div class="salary-month">
+                        ≈ ₹{{ "{:,.0f}".format(result.salary_inr/12) }} / month &nbsp;·&nbsp;
+                        ₹{{ "{:,.0f}".format(result.salary_inr/52) }} / week
+                    </div>
+                    <div class="market-range">
+                        📊 Market Range:
+                        <span class="range-pill">₹{{ result.market_low_inr_lakh }}L — ₹{{ result.market_high_inr_lakh }}L</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- USD View -->
+            <div id="usd-view" style="display:none">
+                <div class="result-hero">
+                    <div class="label">Estimated Annual Salary</div>
+                    <div class="salary-amount">${{ "{:,.0f}".format(result.salary_usd) }}</div>
+                    <div class="salary-month">
+                        ≈ ${{ "{:,.0f}".format(result.salary_usd/12) }} / month &nbsp;·&nbsp;
+                        ${{ "{:,.0f}".format(result.salary_usd/52) }} / week
+                    </div>
+                    <div class="market-range">
+                        📊 Market Range:
+                        <span class="range-pill">${{ "{:,.0f}".format(result.market_low_usd) }} — ${{ "{:,.0f}".format(result.market_high_usd) }}</span>
+                    </div>
+                    <div class="exchange-rate">1 USD = ₹{{ usd_to_inr }}</div>
+                </div>
+            </div>
+
+            <!-- Confidence -->
+            <div class="confidence-bar">
+                <div class="cb-label">
+                    <span>Prediction Confidence</span>
+                    <span class="conf-high">{{ result.confidence }}%</span>
+                </div>
+                <div class="cb-track">
+                    <div class="cb-fill" style="width:{{ result.confidence }}%"></div>
+                </div>
+            </div>
+
+            <!-- Job Details -->
+            <div class="result-grid">
+                <div class="result-item">
+                    <div class="r-label">💼 Job Title</div>
+                    <div class="r-value">{{ job_title }}</div>
+                </div>
+                <div class="result-item">
+                    <div class="r-label">🎯 Experience</div>
+                    <div class="r-value">{{ experience_level }}</div>
+                </div>
+                <div class="result-item">
+                    <div class="r-label">📍 Location</div>
+                    <div class="r-value">{{ company_location }}</div>
+                </div>
+                {% if company_name %}
+                <div class="result-item">
+                    <div class="r-label">🏢 Company</div>
+                    <div class="r-value">{{ company_name }}</div>
+                </div>
+                {% endif %}
+                <div class="result-item">
+                    <div class="r-label">🏢 Work Model</div>
+                    <div class="r-value">{{ work_model }}</div>
+                </div>
+                <div class="result-item">
+                    <div class="r-label">🏭 Company Size</div>
+                    <div class="r-value">{{ company_size }}</div>
+                </div>
+                <div class="result-item">
+                    <div class="r-label">📅 Year</div>
+                    <div class="r-value">{{ work_year }}</div>
+                </div>
+            </div>
+
+            <!-- Market Demand -->
+            <div class="demand-section">
+                <div class="demand-header">
+                    <span class="section-title">📈 Market Demand</span>
+                    <span class="demand-badge demand-{{ result.market_demand | lower | replace(' ', '-') }}">
+                        {{ result.market_demand }}
+                    </span>
+                </div>
+                <div class="demand-reason">{{ result.demand_reason }}</div>
+            </div>
+
+            <!-- Skills -->
+            {% if skills %}
+            <div class="skills-result-section">
+                <div class="section-title">🛠️ Your Skills</div>
+                <div class="skills-result">
+                    {% for skill in skills %}
+                    <span class="skill-badge">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+                <div class="skills-premium-text">💡 {{ result.skills_premium }}</div>
+            </div>
+            {% endif %}
+
+            <!-- Top Companies -->
+            <div class="companies-section">
+                <div class="section-title">🏢 Top Hiring Companies</div>
+                <div class="companies-grid">
+                    {% for i in range(result.top_companies|length) %}
+                    <div class="company-card">
+                        <div class="company-name">{{ result.top_companies[i] }}</div>
+                        <div class="company-salary">{{ result.top_companies_salaries[i] }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Similar Roles -->
+            <div class="similar-section">
+                <div class="section-title">🔄 Similar Roles & Salaries</div>
+                <div class="similar-grid">
+                    {% for i in range(result.similar_roles|length) %}
+                    <div class="similar-card">
+                        <div class="similar-role">{{ result.similar_roles[i] }}</div>
+                        <div class="similar-salary">{{ result.similar_roles_salaries[i] }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Career Progression -->
+            <div class="progression-section">
+                <div class="section-title">📈 Career Salary Progression</div>
+                <div class="progression-grid">
+                    <div class="prog-item current">
+                        <div class="prog-label">Now</div>
+                        <div class="prog-value">₹{{ progression.current_lakh }}L</div>
+                        <div class="prog-usd">${{ "{:,.0f}".format(progression.current_usd) }}</div>
+                    </div>
+                    <div class="prog-item">
+                        <div class="prog-label">+2 Years</div>
+                        <div class="prog-value">₹{{ progression['2_years_lakh'] }}L</div>
+                        <div class="prog-usd">${{ "{:,.0f}".format(progression['2_years_usd']) }}</div>
+                    </div>
+                    <div class="prog-item">
+                        <div class="prog-label">+5 Years</div>
+                        <div class="prog-value">₹{{ progression['5_years_lakh'] }}L</div>
+                        <div class="prog-usd">${{ "{:,.0f}".format(progression['5_years_usd']) }}</div>
+                    </div>
+                    <div class="prog-item">
+                        <div class="prog-label">+10 Years</div>
+                        <div class="prog-value">₹{{ progression['10_years_lakh'] }}L</div>
+                        <div class="prog-usd">${{ "{:,.0f}".format(progression['10_years_usd']) }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Insights & Tips -->
+            <div class="insights-section">
+                <div class="section-title">💡 Salary Growth Tips</div>
+                <div class="insights-list">
+                    {% for tip in result.salary_tips %}
+                    <div class="insight-item">{{ tip }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <a href="/" class="btn">⚡ Predict Another Salary</a>
+            <br>
+            <a href="/compare" class="btn-outline">⚖️ Compare Two Salaries</a>
+
+        </div>
+    </div>
+
+    <button id="assistant-toggle" class="assistant-toggle" type="button">AI Assistant</button>
+    <div id="assistant-widget" class="assistant-widget" style="display:none;">
+        <div class="assistant-header">
+            <span>24/7 Career Assistant</span>
+            <div class="assistant-actions">
+                <button type="button" class="assistant-refresh" title="Refresh chat">↻</button>
+                <button type="button" class="assistant-close" title="Close chat">✕</button>
+            </div>
+        </div>
+        <div id="assistant-messages" class="assistant-messages"></div>
+        <form id="assistant-form" class="assistant-form">
+            <input id="assistant-input" type="text" placeholder="Ask about salary, skills, interviews..." maxlength="300">
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script>
+        function showINR() {
+            document.getElementById('inr-view').style.display = 'block';
+            document.getElementById('usd-view').style.display = 'none';
+            document.getElementById('btn-inr').classList.add('active');
+            document.getElementById('btn-usd').classList.remove('active');
+        }
+        function showUSD() {
+            document.getElementById('inr-view').style.display = 'none';
+            document.getElementById('usd-view').style.display = 'block';
+            document.getElementById('btn-usd').classList.add('active');
+            document.getElementById('btn-inr').classList.remove('active');
+        }
+    </script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

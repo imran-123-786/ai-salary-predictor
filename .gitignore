@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+venv/
+.venv/
+env/
+
+.history/
+
+frontend/dashboard/*.pbix
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime artifacts
+backend/data/app.db
+backend/data/app.log
+*.log

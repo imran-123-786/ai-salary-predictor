@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Users</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="hamburger-menu">
+    <button class="hamburger-btn" id="hamburger-btn" type="button">☰</button>
+    <div class="hamburger-dropdown" id="hamburger-dropdown" style="display:none;">
+      <div class="hamburger-header"><span>Menu</span><button class="menu-close" id="menu-close" type="button">✕</button></div>
+      <a href="/">Home</a>
+      <a href="/signin">Sign In</a>
+      <a href="/signup">Sign Up</a>
+      <a href="/forgot-password">Forgot Password</a>
+      <a href="/admin/users">Admin Users</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </div>
+
+  <div class="wrapper" style="max-width: 1100px;">
+    <div class="header">
+      <h1>Admin <span>Users</span></h1>
+      <p>Role-restricted user directory for employers.</p>
+    </div>
+
+    <div class="card">
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; color:#e2e8f0; font-size:13px;">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid rgba(148,163,184,.25);">ID</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid rgba(148,163,184,.25);">Name</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid rgba(148,163,184,.25);">Email</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid rgba(148,163,184,.25);">Role</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid rgba(148,163,184,.25);">Created</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid rgba(148,163,184,.25);">Last Login</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for u in users %}
+            <tr>
+              <td style="padding:8px;border-bottom:1px solid rgba(148,163,184,.12);">{{ u.id }}</td>
+              <td style="padding:8px;border-bottom:1px solid rgba(148,163,184,.12);">{{ u.name }}</td>
+              <td style="padding:8px;border-bottom:1px solid rgba(148,163,184,.12);">{{ u.email }}</td>
+              <td style="padding:8px;border-bottom:1px solid rgba(148,163,184,.12);">{{ u.role }}</td>
+              <td style="padding:8px;border-bottom:1px solid rgba(148,163,184,.12);">{{ u.created_at }}</td>
+              <td style="padding:8px;border-bottom:1px solid rgba(148,163,184,.12);">{{ u.last_login_at or '-' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="wrapper" style="max-width:900px;">
+    <div class="header"><h1>Career <span>Blog</span></h1></div>
+    <div class="card">
+      {% for p in posts %}
+      <div class="why-item" style="margin-bottom:10px;">
+        <div style="font-size:18px;font-weight:700;"><a href="/blog/{{ p.slug }}" style="color:#e2e8f0;text-decoration:none;">{{ p.title }}</a></div>
+        <div style="margin-top:6px;color:#94a3b8;">{{ p.excerpt }}</div>
+      </div>
+      {% endfor %}
+      <div class="insight-item" style="margin-top:12px;">Ad Slot Placeholder: Blog Content Ad</div>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

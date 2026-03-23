@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Negotiation Simulator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+</head>
+<body>
+    <div class="hamburger-menu">
+        <button class="hamburger-btn" id="hamburger-btn" type="button">☰</button>
+        <div class="hamburger-dropdown" id="hamburger-dropdown" style="display:none;">
+            <div class="hamburger-header"><span>Menu</span><button class="menu-close" id="menu-close" type="button">✕</button></div>
+            <a href="/">Home</a>
+      <a href="/signin">Sign In</a>
+      <a href="/signup">Sign Up</a>
+      <a href="/forgot-password">Forgot Password</a>
+            <a href="/about">About Us</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+            <a href="/faq">FAQ</a>
+            <a href="/wealth">Net Wealth</a>
+      <a href="/admin/users">Admin Users</a>
+      <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="wrapper" style="max-width: 900px;">
+        <div class="header"><h1>Negotiation <span>Simulator</span></h1>
+            <p>Generate counter-offer strategy and a salary-proof brief instantly.</p>
+        </div>
+
+        <div class="nav-tabs">
+            <a href="/" class="tab">⚡ Predict</a>
+            <a href="/compare" class="tab">⚖️ Compare</a>
+            <a href="/negotiate" class="tab active">🎯 Negotiate</a>
+            <a href="/wealth" class="tab">💸 Net Wealth</a>
+        </div>
+
+        <div class="card content-card">
+            <a href="/" class="content-close" title="Close">✕</a>
+            <form method="POST" action="/negotiate">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>💼 Role</label>
+                        <input class="text-input" name="role" value="{{ payload.role if payload else '' }}" placeholder="e.g. AI Engineer">
+                    </div>
+                    <div class="form-group">
+                        <label>🎯 Experience</label>
+                        <select name="experience_level" required>
+                            {% for x in ['Fresher/Intern', 'Entry-level', 'Mid-level', 'Senior-level', 'Executive-level'] %}
+                            <option value="{{ x }}" {% if payload and payload.experience_level == x %}selected{% endif %}>{{ x }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>📍 Location</label>
+                        <input class="text-input" name="location" value="{{ payload.location if payload else '' }}" placeholder="e.g. Bengaluru, India">
+                    </div>
+                    <div class="form-group">
+                        <label>💰 Current CTC (LPA)</label>
+                        <input class="text-input" type="number" step="0.1" min="0" name="current_ctc" value="{{ payload.current_ctc if payload else '' }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>📩 Offered CTC (LPA)</label>
+                        <input class="text-input" type="number" step="0.1" min="0" name="offered_ctc" value="{{ payload.offered_ctc if payload else '' }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🎯 Target CTC (LPA)</label>
+                        <input class="text-input" type="number" step="0.1" min="0" name="target_ctc" value="{{ payload.target_ctc if payload else '' }}" placeholder="Optional">
+                    </div>
+                </div>
+                <button class="btn" type="submit">Generate Negotiation Plan</button>
+            </form>
+
+            {% if result %}
+            <div class="result-grid" style="margin-top:20px;">
+                <div class="result-item"><div class="r-label">Anchor Ask</div><div class="r-value">{{ result.anchor_ctc }} LPA</div></div>
+                <div class="result-item"><div class="r-label">Target Ask</div><div class="r-value">{{ result.target_ctc }} LPA</div></div>
+                <div class="result-item"><div class="r-label">Walk Away</div><div class="r-value">{{ result.walk_away_ctc }} LPA</div></div>
+            </div>
+
+            <div class="insights-section" style="margin-top:18px;">
+                <div class="section-title">🗣️ Negotiation Scripts</div>
+                <div class="insights-list">
+                    {% for s in result.scripts %}
+                    <div class="insight-item">{{ s }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="companies-section" style="margin-top:18px;">
+                <div class="section-title">📄 Salary Proof Builder</div>
+                <div class="insights-list">
+                    {% for p in result.proof_points %}
+                    <div class="insight-item">{{ p }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <button id="assistant-toggle" class="assistant-toggle" type="button">AI Assistant</button>
+    <div id="assistant-widget" class="assistant-widget" style="display:none;">
+        <div class="assistant-header">
+            <span>24/7 Career Assistant</span>
+            <div class="assistant-actions">
+                <button type="button" class="assistant-refresh" title="Refresh chat">↻</button>
+                <button type="button" class="assistant-close" title="Close chat">✕</button>
+            </div>
+        </div>
+        <div id="assistant-messages" class="assistant-messages"></div>
+        <form id="assistant-form" class="assistant-form">
+            <input id="assistant-input" type="text" placeholder="Ask about salary, skills, interviews..." maxlength="300">
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

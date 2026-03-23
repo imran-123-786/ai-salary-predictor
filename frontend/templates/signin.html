@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="hamburger-menu">
+    <button class="hamburger-btn" id="hamburger-btn" type="button">☰</button>
+    <div class="hamburger-dropdown" id="hamburger-dropdown" style="display:none;">
+      <div class="hamburger-header"><span>Menu</span><button class="menu-close" id="menu-close" type="button">✕</button></div>
+      <a href="/">Home</a>
+      <a href="/signin">Sign In</a>
+      <a href="/signup">Sign Up</a>
+      <a href="/forgot-password">Forgot Password</a>
+      <a href="/about">About Us</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/faq">FAQ</a>
+      <a href="/wealth">Net Wealth</a>
+      <a href="/admin/users">Admin Users</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </div>
+
+  <div class="wrapper" style="max-width: 760px;">
+    <div class="header">
+      <h1>Sign In <span>Account</span></h1>
+      <p>Login with your account role to personalize assistant guidance.</p>
+    </div>
+
+    <div class="card content-card">
+      {% if message %}
+      <div class="insight-item" style="margin-bottom:12px; border-color: {% if message_type == 'error' %}rgba(239,68,68,.4){% else %}rgba(16,185,129,.45){% endif %};">
+        {{ message }}
+      </div>
+      {% endif %}
+
+      <form method="POST" action="/signin">
+        <div class="form-group">
+          <label>Email</label>
+          <input class="text-input" type="email" name="email" required>
+        </div>
+        <div class="form-group" style="margin-top:12px;">
+          <label>Password</label>
+          <input class="text-input" type="password" name="password" required>
+        </div>
+        <button class="btn" type="submit">Sign In</button>
+      </form>
+
+      <div style="margin-top:12px; display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="/signup" class="btn-outline" style="margin-top:0;">Create Account</a>
+        <a href="/forgot-password" class="btn-outline" style="margin-top:0;">Forgot Password</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

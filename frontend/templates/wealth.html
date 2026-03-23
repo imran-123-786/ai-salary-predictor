@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Net Wealth Calculator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="hamburger-menu">
+    <button class="hamburger-btn" id="hamburger-btn" type="button">☰</button>
+    <div class="hamburger-dropdown" id="hamburger-dropdown" style="display:none;">
+      <div class="hamburger-header"><span>Menu</span><button class="menu-close" id="menu-close" type="button">✕</button></div>
+      <a href="/">Home</a>
+      <a href="/signin">Sign In</a>
+      <a href="/signup">Sign Up</a>
+      <a href="/forgot-password">Forgot Password</a>
+      <a href="/about">About Us</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/faq">FAQ</a>
+      <a href="/wealth">Net Wealth</a>
+      <a href="/admin/users">Admin Users</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </div>
+
+  <div class="wrapper" style="max-width: 900px;">
+    <div class="header">
+      <h1>Net <span>Wealth</span> Calculator</h1>
+      <p>Salary + tax + ESOP vesting + living cost => real take-home projection</p>
+    </div>
+
+    <div class="nav-tabs">
+      <a href="/" class="tab">⚡ Predict</a>
+      <a href="/compare" class="tab">⚖️ Compare</a>
+      <a href="/negotiate" class="tab">🎯 Negotiate</a>
+      <a href="/wealth" class="tab active">💸 Net Wealth</a>
+    </div>
+
+    <div class="card content-card">
+      <a href="/" class="content-close" title="Close">✕</a>
+      <form method="POST" action="/wealth">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Country</label>
+            <select name="country" required>
+              {% for c in ['India','United States','United Kingdom','Canada','Other'] %}
+              <option value="{{ c }}" {% if payload and payload.country == c %}selected{% endif %}>{{ c }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Gross Annual Salary</label>
+            <input class="text-input" type="number" step="0.01" min="0" name="gross_annual" value="{{ payload.gross_annual if payload else '' }}" required>
+          </div>
+          <div class="form-group">
+            <label>Monthly Living Cost</label>
+            <input class="text-input" type="number" step="0.01" min="0" name="monthly_living_cost" value="{{ payload.monthly_living_cost if payload else '' }}" required>
+          </div>
+          <div class="form-group">
+            <label>ESOP Grant Value (Total)</label>
+            <input class="text-input" type="number" step="0.01" min="0" name="esop_grant_value" value="{{ payload.esop_grant_value if payload else '' }}">
+          </div>
+          <div class="form-group">
+            <label>Vesting Years</label>
+            <input class="text-input" type="number" min="1" max="8" name="vesting_years" value="{{ payload.vesting_years if payload else 4 }}">
+          </div>
+          <div class="form-group">
+            <label>Other Annual Expenses</label>
+            <input class="text-input" type="number" step="0.01" min="0" name="other_annual_expenses" value="{{ payload.other_annual_expenses if payload else '' }}">
+          </div>
+        </div>
+        <button class="btn" type="submit">Calculate Real Take-Home</button>
+      </form>
+
+      {% if result %}
+      <div class="result-grid" style="margin-top:18px;">
+        <div class="result-item"><div class="r-label">Estimated Tax</div><div class="r-value">{{ "{:,.2f}".format(result.estimated_tax) }}</div></div>
+        <div class="result-item"><div class="r-label">Net After Tax</div><div class="r-value">{{ "{:,.2f}".format(result.net_after_tax) }}</div></div>
+        <div class="result-item"><div class="r-label">Annual ESOP Vested</div><div class="r-value">{{ "{:,.2f}".format(result.annual_esop_vested) }}</div></div>
+        <div class="result-item"><div class="r-label">Annual Living Cost</div><div class="r-value">{{ "{:,.2f}".format(result.annual_living_cost) }}</div></div>
+        <div class="result-item"><div class="r-label">Real Take-Home (Annual)</div><div class="r-value">{{ "{:,.2f}".format(result.real_take_home_annual) }}</div></div>
+        <div class="result-item"><div class="r-label">Real Take-Home (Monthly)</div><div class="r-value">{{ "{:,.2f}".format(result.real_take_home_monthly) }}</div></div>
+      </div>
+
+      <div class="insights-section" style="margin-top:14px;">
+        <div class="section-title">📌 Projection Note</div>
+        <div class="insights-list">
+          <div class="insight-item">Savings rate: {{ result.savings_rate_percent }}%</div>
+          <div class="insight-item">{{ result.disclaimer }}</div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
+
+
+
+
+

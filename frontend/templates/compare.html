@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Salaries</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+</head>
+<body>
+    <div class="hamburger-menu">
+        <button class="hamburger-btn" id="hamburger-btn" type="button">☰</button>
+        <div class="hamburger-dropdown" id="hamburger-dropdown" style="display:none;">
+            <div class="hamburger-header"><span>Menu</span><button class="menu-close" id="menu-close" type="button">✕</button></div>
+            <a href="/">Home</a>
+      <a href="/signin">Sign In</a>
+      <a href="/signup">Sign Up</a>
+      <a href="/forgot-password">Forgot Password</a>
+            <a href="/about">About Us</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+            <a href="/faq">FAQ</a>
+            <a href="/wealth">Net Wealth</a>
+      <a href="/admin/users">Admin Users</a>
+      <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="wrapper" style="max-width: 900px;">
+
+        <div class="header"><h1>Compare <span>Two Salaries</span></h1>
+            <p>See how different roles, locations & experience levels compare</p>
+        </div>
+
+        <div class="nav-tabs">
+            <a href="/" class="tab">⚡ Predict</a>
+            <a href="/compare" class="tab active">⚖️ Compare</a>
+            <a href="/negotiate" class="tab">🎯 Negotiate</a>
+            <a href="/wealth" class="tab">💸 Net Wealth</a>
+        </div>
+
+        <form action="/compare" method="POST">
+        <div class="compare-grid">
+
+            <!-- Profile 1 -->
+            <div class="card">
+                <div class="compare-header profile-1">👤 Profile 1</div>
+                <div class="form-group">
+                    <label>💼 Job Title</label>
+                    <select name="job_title_1" required>
+                        <option value="">Select role...</option>
+                        <option value="Data Scientist">Data Scientist</option>
+                        <option value="Data Engineer">Data Engineer</option>
+                        <option value="Data Analyst">Data Analyst</option>
+                        <option value="ML Engineer">ML Engineer</option>
+                        <option value="BI Developer">BI Developer</option>
+                        <option value="Manager/Lead">Manager / Lead</option>
+                        <option value="Cloud/Architect">Cloud / Architect</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>🎯 Experience Level</label>
+                    <select name="experience_level_1" required>
+                        <option value="">Select level...</option>
+                        <option value="Entry-level">Entry Level</option>
+                        <option value="Mid-level">Mid Level</option>
+                        <option value="Senior-level">Senior Level</option>
+                        <option value="Executive-level">Executive Level</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>📍 Location</label>
+                    <select name="company_location_1" required>
+                        <option value="">Select location...</option>
+                        <option value="United States">🇺🇸 United States</option>
+                        <option value="United Kingdom">🇬🇧 United Kingdom</option>
+                        <option value="Canada">🇨🇦 Canada</option>
+                        <option value="Germany">🇩🇪 Germany</option>
+                        <option value="India">🇮🇳 India</option>
+                        <option value="Australia">🇦🇺 Australia</option>
+                        <option value="Other">🌍 Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>🏢 Work Model</label>
+                    <select name="work_model_1" required>
+                        <option value="">Select model...</option>
+                        <option value="On-site">🏢 On-site</option>
+                        <option value="Hybrid">🔄 Hybrid</option>
+                        <option value="Remote">🌐 Remote</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>📅 Work Year</label>
+                    <select name="work_year_1" required>
+                        <option value="">Select year...</option>
+                        {% for year in years %}
+                        <option value="{{ year }}" {% if year == 2026 %}selected{% endif %}>
+                            {{ year }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>🏭 Company Size</label>
+                    <select name="company_size_1" required>
+                        <option value="">Select size...</option>
+                        <option value="Small">Small</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Large">Large</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>🏢 Company Name (Optional)</label>
+                    <input type="text" name="company_name_1" class="text-input" placeholder="e.g. Google, TCS">
+                </div>
+                <div class="form-group">
+                    <label>📋 Employment Type</label>
+                    <select name="employment_type_1" required>
+                        <option value="">Select type...</option>
+                        <option value="Full-time">Full Time</option>
+                        <option value="Part-time">Part Time</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Freelance">Freelance</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- VS Divider -->
+            <div class="vs-divider">VS</div>
+
+            <!-- Profile 2 -->
+            <div class="card">
+                <div class="compare-header profile-2">👤 Profile 2</div>
+                <div class="form-group">
+                    <label>💼 Job Title</label>
+                    <select name="job_title_2" required>
+                        <option value="">Select role...</option>
+                        <option value="Data Scientist">Data Scientist</option>
+                        <option value="Data Engineer">Data Engineer</option>
+                        <option value="Data Analyst">Data Analyst</option>
+                        <option value="ML Engineer">ML Engineer</option>
+                        <option value="BI Developer">BI Developer</option>
+                        <option value="Manager/Lead">Manager / Lead</option>
+                        <option value="Cloud/Architect">Cloud / Architect</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>🎯 Experience Level</label>
+                    <select name="experience_level_2" required>
+                        <option value="">Select level...</option>
+                        <option value="Entry-level">Entry Level</option>
+                        <option value="Mid-level">Mid Level</option>
+                        <option value="Senior-level">Senior Level</option>
+                        <option value="Executive-level">Executive Level</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>📍 Location</label>
+                    <select name="company_location_2" required>
+                        <option value="">Select location...</option>
+                        <option value="United States">🇺🇸 United States</option>
+                        <option value="United Kingdom">🇬🇧 United Kingdom</option>
+                        <option value="Canada">🇨🇦 Canada</option>
+                        <option value="Germany">🇩🇪 Germany</option>
+                        <option value="India">🇮🇳 India</option>
+                        <option value="Australia">🇦🇺 Australia</option>
+                        <option value="Other">🌍 Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>🏢 Work Model</label>
+                    <select name="work_model_2" required>
+                        <option value="">Select model...</option>
+                        <option value="On-site">🏢 On-site</option>
+                        <option value="Hybrid">🔄 Hybrid</option>
+                        <option value="Remote">🌐 Remote</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>📅 Work Year</label>
+                    <select name="work_year_2" required>
+                        <option value="">Select year...</option>
+                        {% for year in years %}
+                        <option value="{{ year }}" {% if year == 2026 %}selected{% endif %}>
+                            {{ year }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>🏭 Company Size</label>
+                    <select name="company_size_2" required>
+                        <option value="">Select size...</option>
+                        <option value="Small">Small</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Large">Large</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>🏢 Company Name (Optional)</label>
+                    <input type="text" name="company_name_2" class="text-input" placeholder="e.g. Microsoft, Infosys">
+                </div>
+                <div class="form-group">
+                    <label>📋 Employment Type</label>
+                    <select name="employment_type_2" required>
+                        <option value="">Select type...</option>
+                        <option value="Full-time">Full Time</option>
+                        <option value="Part-time">Part Time</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Freelance">Freelance</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn" style="max-width:900px;margin:0 auto;display:block;">
+            ⚖️ Compare Salaries
+        </button>
+        </form>
+
+        <!-- Results -->
+        {% if results %}
+        <div class="compare-results">
+            <div class="card" style="margin-top:24px;">
+                <div class="section-title">📊 Comparison Results</div>
+
+                <div class="compare-result-grid">
+                    <div class="compare-result-card profile-1-card">
+                        <div class="cr-title">{{ results[0].job_title }}</div>
+                        <div class="cr-sub">{{ results[0].experience_level }} · {{ results[0].company_location }}{% if results[0].company_name %} · {{ results[0].company_name }}{% endif %}</div>
+                        <div class="cr-salary">${{ "{:,.0f}".format(results[0].salary_usd) }}</div>
+                        <div class="cr-inr">₹{{ "{:,.0f}".format(results[0].salary_inr) }}</div>
+                    </div>
+
+                    <div class="compare-vs">
+                        {% set diff = results[0].salary_usd - results[1].salary_usd %}
+                        {% if diff > 0 %}
+                        <div class="winner-badge">Profile 1 Wins 🏆</div>
+                        <div class="diff-amount">+${{ "{:,.0f}".format(diff) }}</div>
+                        {% elif diff < 0 %}
+                        <div class="winner-badge">Profile 2 Wins 🏆</div>
+                        <div class="diff-amount">+${{ "{:,.0f}".format(-diff) }}</div>
+                        {% else %}
+                        <div class="winner-badge">It's a Tie! 🤝</div>
+                        {% endif %}
+                        <div class="diff-label">difference</div>
+                    </div>
+
+                    <div class="compare-result-card profile-2-card">
+                        <div class="cr-title">{{ results[1].job_title }}</div>
+                        <div class="cr-sub">{{ results[1].experience_level }} · {{ results[1].company_location }}{% if results[1].company_name %} · {{ results[1].company_name }}{% endif %}</div>
+                        <div class="cr-salary">${{ "{:,.0f}".format(results[1].salary_usd) }}</div>
+                        <div class="cr-inr">₹{{ "{:,.0f}".format(results[1].salary_inr) }}</div>
+                    </div>
+                </div>
+
+                <!-- Bar Chart -->
+                <div class="bar-comparison">
+                    <div class="bar-item">
+                        <div class="bar-label">{{ results[0].job_title }}</div>
+                        <div class="bar-track">
+                            <div class="bar-fill-1" style="width: {{
+                                (results[0].salary_usd / [results[0].salary_usd,
+                                results[1].salary_usd]|max * 100)|int }}%">
+                            </div>
+                        </div>
+                        <div class="bar-amount">${{ "{:,.0f}".format(results[0].salary_usd) }}</div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">{{ results[1].job_title }}</div>
+                        <div class="bar-track">
+                            <div class="bar-fill-2" style="width: {{
+                                (results[1].salary_usd / [results[0].salary_usd,
+                                results[1].salary_usd]|max * 100)|int }}%">
+                            </div>
+                        </div>
+                        <div class="bar-amount">${{ "{:,.0f}".format(results[1].salary_usd) }}</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <button id="assistant-toggle" class="assistant-toggle" type="button">AI Assistant</button>
+    <div id="assistant-widget" class="assistant-widget" style="display:none;">
+        <div class="assistant-header">
+            <span>24/7 Career Assistant</span>
+            <div class="assistant-actions">
+                <button type="button" class="assistant-refresh" title="Refresh chat">↻</button>
+                <button type="button" class="assistant-close" title="Close chat">✕</button>
+            </div>
+        </div>
+        <div id="assistant-messages" class="assistant-messages"></div>
+        <form id="assistant-form" class="assistant-form">
+            <input id="assistant-input" type="text" placeholder="Ask about salary, skills, interviews..." maxlength="300">
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

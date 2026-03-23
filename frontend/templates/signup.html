@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="hamburger-menu">
+    <button class="hamburger-btn" id="hamburger-btn" type="button">☰</button>
+    <div class="hamburger-dropdown" id="hamburger-dropdown" style="display:none;">
+      <div class="hamburger-header"><span>Menu</span><button class="menu-close" id="menu-close" type="button">✕</button></div>
+      <a href="/">Home</a>
+      <a href="/signin">Sign In</a>
+      <a href="/signup">Sign Up</a>
+      <a href="/forgot-password">Forgot Password</a>
+      <a href="/about">About Us</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/faq">FAQ</a>
+      <a href="/wealth">Net Wealth</a>
+      <a href="/admin/users">Admin Users</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </div>
+
+  <div class="wrapper" style="max-width: 760px;">
+    <div class="header">
+      <h1>Create <span>Account</span></h1>
+      <p>Choose your role and create account for personalized experience.</p>
+    </div>
+
+    <div class="card content-card">
+      {% if message %}
+      <div class="insight-item" style="margin-bottom:12px; border-color: {% if message_type == 'error' %}rgba(239,68,68,.4){% else %}rgba(16,185,129,.45){% endif %};">{{ message }}</div>
+      {% endif %}
+      <form method="POST" action="/signup">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input class="text-input" name="name" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input class="text-input" type="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label>Role</label>
+            <select name="role" required>
+              {% for r in role_options %}
+              <option value="{{ r }}">{{ r|capitalize }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input class="text-input" type="password" name="password" required>
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <input class="text-input" type="password" name="confirm_password" required>
+          </div>
+        </div>
+        <button class="btn" type="submit">Create Account</button>
+      </form>
+      <a href="/signin" class="btn-outline" style="margin-top:12px;">Already have account? Sign In</a>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

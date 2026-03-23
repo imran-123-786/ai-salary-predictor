@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="hamburger-menu">
+    <button class="hamburger-btn" id="hamburger-btn" type="button">☰</button>
+    <div class="hamburger-dropdown" id="hamburger-dropdown" style="display:none;">
+      <div class="hamburger-header"><span>Menu</span><button class="menu-close" id="menu-close" type="button">✕</button></div>
+      <a href="/">Home</a>
+      <a href="/signin">Sign In</a>
+      <a href="/signup">Sign Up</a>
+      <a href="/forgot-password">Forgot Password</a>
+      <a href="/about">About Us</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/faq">FAQ</a>
+      <a href="/blog">Blog</a>
+      <a href="/contact">Contact</a>
+      <a href="/wealth">Net Wealth</a>
+      <a href="/admin/users">Admin Users</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </div>
+
+  <div class="wrapper">
+    <div class="card content-card">
+      <a href="/" class="content-close" title="Close">✕</a>
+      <div class="section-title">Terms of Service</div>
+      <p class="demand-reason">Salary estimates are informational and not legal/financial advice.</p>
+      <p class="demand-reason">Final compensation depends on company policy, location, skills, and interviews.</p>
+      <p class="demand-reason">By using this app, you accept these terms.</p>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

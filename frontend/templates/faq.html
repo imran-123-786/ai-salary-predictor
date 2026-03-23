@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="hamburger-menu">
+    <button class="hamburger-btn" id="hamburger-btn" type="button">☰</button>
+    <div class="hamburger-dropdown" id="hamburger-dropdown" style="display:none;">
+      <div class="hamburger-header"><span>Menu</span><button class="menu-close" id="menu-close" type="button">✕</button></div>
+      <a href="/">Home</a>
+      <a href="/signin">Sign In</a>
+      <a href="/signup">Sign Up</a>
+      <a href="/forgot-password">Forgot Password</a>
+      <a href="/about">About Us</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/faq">FAQ</a>
+      <a href="/blog">Blog</a>
+      <a href="/contact">Contact</a>
+      <a href="/wealth">Net Wealth</a>
+      <a href="/admin/users">Admin Users</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </div>
+  <div class="wrapper">
+    <div class="card faq-card content-card">
+      <a href="/" class="content-close" title="Close">✕</a>
+      <div class="section-title">❓ FAQ</div>
+      <details class="faq-item"><summary>How is salary predicted?</summary><p>The app combines model-based estimation with market-aware logic.</p></details>
+      <details class="faq-item"><summary>Are these guaranteed offers?</summary><p>No, they are guidance estimates.</p></details>
+      <details class="faq-item"><summary>Can freshers use this?</summary><p>Yes, fresher and intern levels are supported.</p></details>
+      <details class="faq-item"><summary>Can I use this for negotiation?</summary><p>Yes. Use the Negotiation Simulator for scripts and proof points.</p></details>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

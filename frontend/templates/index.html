@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Salary Predictor with market analysis, negotiation planning, and net wealth projection.">
+    <title>AI Salary Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    {% if adsense_client %}
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense_client }}" crossorigin="anonymous"></script>
+    {% endif %}
+    {% if ga_id %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{ ga_id }}');
+    </script>
+    {% endif %}
+</head>
+<body>
+    <div class="hamburger-menu">
+        <button class="hamburger-btn" id="hamburger-btn" type="button">☰</button>
+        <div class="hamburger-dropdown" id="hamburger-dropdown" style="display:none;">
+            <div class="hamburger-header"><span>Menu</span><button class="menu-close" id="menu-close" type="button">✕</button></div>
+            <a href="/">Home</a>
+      <a href="/signin">Sign In</a>
+      <a href="/signup">Sign Up</a>
+      <a href="/forgot-password">Forgot Password</a>
+            <a href="/about">About Us</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+            <a href="/faq">FAQ</a>
+            <a href="/wealth">Net Wealth</a>
+      <a href="/admin/users">Admin Users</a>
+      <a href="/logout">Logout</a>
+        </div>
+
+    </div>
+
+    <div class="wrapper">
+
+        <div class="header"><h1>Predict Your <span>Tech & AI</span> Salary</h1>
+            <p>Get instant salary estimates in USD & INR — for freshers, interns & professionals</p>
+        </div>
+
+        <div class="nav-tabs">
+            <a href="/" class="tab active">⚡ Predict</a>
+            <a href="/compare" class="tab">⚖️ Compare</a>
+            <a href="/negotiate" class="tab">🎯 Negotiate</a>
+            <a href="/wealth" class="tab">💸 Net Wealth</a>
+        </div>
+
+        <div class="card">
+            <form action="/predict" method="POST" id="predict-form">
+
+                <div class="form-grid">
+
+                    <!-- Job Title -->
+                    <div class="form-group">
+                        <label>💼 Job Title</label>
+                        <select name="job_title" required id="job-title-select"
+                                onchange="toggleCustomJob(this.value)">
+                            <option value="">Select role...</option>
+                            <optgroup label="AI & Machine Learning">
+                                <option value="ML Engineer">ML Engineer</option>
+                                <option value="Data Scientist">Data Scientist</option>
+                                <option value="AI Engineer">AI Engineer</option>
+                                <option value="NLP Engineer">NLP Engineer</option>
+                                <option value="Computer Vision Engineer">Computer Vision Engineer</option>
+                                <option value="MLOps Engineer">MLOps Engineer</option>
+                            </optgroup>
+                            <optgroup label="Data">
+                                <option value="Data Engineer">Data Engineer</option>
+                                <option value="Data Analyst">Data Analyst</option>
+                                <option value="BI Developer">BI Developer</option>
+                                <option value="Database Administrator">Database Administrator</option>
+                            </optgroup>
+                            <optgroup label="Software & Cloud">
+                                <option value="Software Engineer">Software Engineer</option>
+                                <option value="Cloud/Architect">Cloud / Architect</option>
+                                <option value="DevOps Engineer">DevOps Engineer</option>
+                                <option value="Full Stack Developer">Full Stack Developer</option>
+                                <option value="Backend Developer">Backend Developer</option>
+                            </optgroup>
+                            <optgroup label="Management">
+                                <option value="Manager/Lead">Manager / Lead</option>
+                                <option value="Product Manager">Product Manager</option>
+                            </optgroup>
+                            <optgroup label="Fresher & Intern">
+                                <option value="Data Science Intern">Data Science Intern</option>
+                                <option value="ML Intern">ML Intern</option>
+                                <option value="Software Intern">Software Intern</option>
+                                <option value="Data Analyst Intern">Data Analyst Intern</option>
+                            </optgroup>
+                            <option value="Other">✏️ Other (Enter manually)</option>
+                        </select>
+                    </div>
+
+                    <!-- Custom Job Title -->
+                    <div class="form-group" id="custom-job-group" style="display:none">
+                        <label>✏️ Enter Job Title</label>
+                        <input type="text" name="custom_job_title"
+                               placeholder="e.g. Prompt Engineer, AI Researcher..."
+                               class="text-input">
+                    </div>
+
+                    <!-- Experience Level -->
+                    <div class="form-group">
+                        <label>🎯 Experience Level</label>
+                        <select name="experience_level" required>
+                            <option value="">Select level...</option>
+                            <option value="Fresher/Intern">🎓 Fresher / Intern (0 yrs)</option>
+                            <option value="Entry-level">Entry Level (0-2 yrs)</option>
+                            <option value="Mid-level">Mid Level (2-5 yrs)</option>
+                            <option value="Senior-level">Senior Level (5-10 yrs)</option>
+                            <option value="Executive-level">Executive Level (10+ yrs)</option>
+                        </select>
+                    </div>
+
+                    <!-- Employment Type -->
+                    <div class="form-group">
+                        <label>📋 Employment Type</label>
+                        <select name="employment_type" required>
+                            <option value="">Select type...</option>
+                            <option value="Full-time">Full Time</option>
+                            <option value="Part-time">Part Time</option>
+                            <option value="Contract">Contract</option>
+                            <option value="Freelance">Freelance</option>
+                            <option value="Full-time">Internship</option>
+                        </select>
+                    </div>
+
+                    <!-- Work Model -->
+                    <div class="form-group">
+                        <label>🏢 Work Model</label>
+                        <select name="work_model" required>
+                            <option value="">Select model...</option>
+                            <option value="On-site">🏢 On-site</option>
+                            <option value="Hybrid">🔄 Hybrid</option>
+                            <option value="Remote">🌐 Remote</option>
+                        </select>
+                    </div>
+
+                    <!-- Work Year -->
+                    <div class="form-group">
+                        <label>📅 Work Year</label>
+                        <select name="work_year" required>
+                            {% for year in years %}
+                            <option value="{{ year }}"
+                                {% if year == 2026 %}selected{% endif %}>
+                                {{ year }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Company Size -->
+                    <div class="form-group">
+                        <label>🏭 Company Size</label>
+                        <select name="company_size" required>
+                            <option value="">Select size...</option>
+                            <option value="Small">Small (1-50)</option>
+                            <option value="Medium">Medium (50-250)</option>
+                            <option value="Large">Large (250+)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>🏢 Company Name (Optional)</label>
+                        <input type="text" name="company_name" class="text-input" placeholder="e.g. Google, TCS, Infosys">
+                    </div>
+
+                    <!-- Company Location -->
+                    <div class="form-group full">
+                        <label>📍 Company Location</label>
+                        <select name="company_location" required id="country-select"
+                                onchange="handleLocationChange(this.value)">
+                            <option value="">Select location...</option>
+                            <option value="United States">🇺🇸 United States</option>
+                            <option value="United Kingdom">🇬🇧 United Kingdom</option>
+                            <option value="Canada">🇨🇦 Canada</option>
+                            <option value="Germany">🇩🇪 Germany</option>
+                            <option value="Spain">🇪🇸 Spain</option>
+                            <option value="France">🇫🇷 France</option>
+                            <option value="India">🇮🇳 India</option>
+                            <option value="Australia">🇦🇺 Australia</option>
+                            <option value="Portugal">🇵🇹 Portugal</option>
+                            <option value="Netherlands">🇳🇱 Netherlands</option>
+                            <option value="Other">🌍 Other</option>
+                        </select>
+                    </div>
+
+                    <!-- India: State -->
+                    <div class="form-group" id="india-state-group" style="display:none">
+                        <label>🗺️ State</label>
+                        <select name="india_state" id="india-state-select"
+                                onchange="loadIndiaCities(this.value)">
+                            <option value="">Select state...</option>
+                            {% for state in india_states %}
+                            <option value="{{ state }}">{{ state }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- India: City -->
+                    <div class="form-group" id="india-city-group" style="display:none">
+                        <label>🏙️ City</label>
+                        <select name="india_city" id="india-city-select">
+                            <option value="">Select city...</option>
+                        </select>
+                    </div>
+
+                    <!-- US: State -->
+                    <div class="form-group" id="us-state-group" style="display:none">
+                        <label>🗺️ US State</label>
+                        <select name="us_state">
+                            <option value="">Select state...</option>
+                            {% for state in us_states %}
+                            <option value="{{ state }}">{{ state }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- UK: City -->
+                    <div class="form-group" id="uk-city-group" style="display:none">
+                        <label>🏙️ UK City</label>
+                        <select name="uk_city">
+                            <option value="">Select city...</option>
+                            {% for city in uk_cities %}
+                            <option value="{{ city }}">{{ city }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Canada: City -->
+                    <div class="form-group" id="canada-city-group" style="display:none">
+                        <label>🏙️ Canada City</label>
+                        <select name="canada_city">
+                            <option value="">Select city...</option>
+                            {% for city in canada_cities %}
+                            <option value="{{ city }}">{{ city }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Skills Section -->
+                <div class="skills-section">
+                    <label class="skills-label">🛠️ Your Skills <span>(select all that apply)</span></label>
+                    <div class="skills-grid">
+                        {% for skill in skills_list %}
+                        <label class="skill-tag">
+                            <input type="checkbox" name="skills" value="{{ skill }}">
+                            <span>{{ skill }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" id="submit-btn">
+                    ⚡ Predict My Salary
+                </button>
+
+            </form>
+
+            <div class="stats-bar">
+                <div class="stat">
+                    <div class="stat-number">6,200+</div>
+                    <div class="stat-label">Data Points</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">75+</div>
+                    <div class="stat-label">Countries</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">$143K</div>
+                    <div class="stat-label">Avg Salary</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">2026</div>
+                    <div class="stat-label">Latest Data</div>
+                </div>
+            </div>
+
+            <div class="feature-showcase">
+                <h3>AI Salary Predictor</h3>
+                <p>
+                    Get accurate salary predictions powered by AI analysis of your job title, location, and experience.
+                    The platform uses market data, role benchmarks, and practical compensation signals to provide realistic estimates.
+                </p>
+                <div class="feature-list">
+                    <div class="feature-item">📈 Market Data Analysis</div>
+                    <div class="feature-item">📍 Location-Based Insights</div>
+                    <div class="feature-item">💼 Industry Benchmarks</div>
+                </div>
+            </div>
+
+            <div class="why-section">
+                <h3>Why Choose Our Salary Predictor?</h3>
+                <p>
+                    Our advanced prediction engine combines market data, location intelligence, and industry trends
+                    to provide you with accurate salary estimates.
+                </p>
+                <div class="why-grid">
+                    <div class="why-item">🗃️ <strong>Comprehensive Database</strong><br>Access to thousands of salary data points across industries and locations.</div>
+                    <div class="why-item">📍 <strong>Location Intelligence</strong><br>Accurate salary adjustments based on cost of living and market conditions.</div>
+                    <div class="why-item">🤖 <strong>AI Market Analysis</strong><br>AI-powered analysis of salary trends and industry growth patterns.</div>
+                    <div class="why-item">🎯 <strong>AI Precision Matching</strong><br>Intelligent matching of your profile with similar roles and experience.</div>
+                    <div class="why-item">⚡ <strong>Instant Results</strong><br>Get salary predictions in seconds with detailed market insights.</div>
+                    <div class="why-item">🔒 <strong>Privacy First</strong><br>Your data is processed securely and never stored or shared unnecessarily.</div>
+                    <div class="why-item">📊 <strong>Industry Insights</strong><br>Deep analysis of industry-specific compensation benchmarks.</div>
+                    <div class="why-item">📈 <strong>Career Growth</strong><br>Projected salary growth paths based on skills and experience.</div>
+                </div>
+            </div>
+
+            <div class="insight-item" style="margin-top:14px;">Ad Slot Placeholder: Homepage Banner Ad</div>
+
+            <div class="footer-links" style="margin-top:14px;">
+                <a href="/blog">Blog</a>
+                <a href="/contact">Contact</a>
+                <a href="/privacy">Privacy</a>
+                <a href="/terms">Terms</a>
+                <span>© {{ site_year }} AI Salary Predictor</span>
+            </div>
+
+        </div>
+    </div>
+
+    <button id="assistant-toggle" class="assistant-toggle" type="button">AI Assistant</button>
+    <div id="assistant-widget" class="assistant-widget" style="display:none;">
+        <div class="assistant-header">
+            <span>24/7 Career Assistant</span>
+            <div class="assistant-actions">
+                <button type="button" class="assistant-refresh" title="Refresh chat">↻</button>
+                <button type="button" class="assistant-close" title="Close chat">✕</button>
+            </div>
+        </div>
+        <div id="assistant-messages" class="assistant-messages"></div>
+        <form id="assistant-form" class="assistant-form">
+            <input id="assistant-input" type="text" placeholder="Ask about salary, skills, interviews..." maxlength="300">
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script>
+        const indiaCities = {{ india_cities | tojson }};
+
+        function toggleCustomJob(val) {
+            const grp = document.getElementById('custom-job-group');
+            grp.style.display = val === 'Other' ? 'flex' : 'none';
+        }
+
+        function handleLocationChange(val) {
+            const groups = ['india-state-group', 'india-city-group',
+                            'us-state-group', 'uk-city-group', 'canada-city-group'];
+            groups.forEach(id => document.getElementById(id).style.display = 'none');
+            if (val === 'India')          document.getElementById('india-state-group').style.display = 'flex';
+            else if (val === 'United States') document.getElementById('us-state-group').style.display = 'flex';
+            else if (val === 'United Kingdom') document.getElementById('uk-city-group').style.display = 'flex';
+            else if (val === 'Canada')    document.getElementById('canada-city-group').style.display = 'flex';
+        }
+
+        function loadIndiaCities(state) {
+            const citySelect = document.getElementById('india-city-select');
+            const cityGroup  = document.getElementById('india-city-group');
+            citySelect.innerHTML = '<option value="">Select city...</option>';
+            const cities = indiaCities[state] || [];
+            if (cities.length > 0) {
+                cities.forEach(city => {
+                    const opt = document.createElement('option');
+                    opt.value = city; opt.textContent = city;
+                    citySelect.appendChild(opt);
+                });
+                cityGroup.style.display = 'flex';
+            } else {
+                cityGroup.style.display = 'none';
+            }
+        }
+
+        document.getElementById('predict-form').addEventListener('submit', function() {
+            const btn = document.getElementById('submit-btn');
+            btn.textContent = 'Predicting... ⏳';
+            btn.disabled = true;
+        });
+    </script>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
